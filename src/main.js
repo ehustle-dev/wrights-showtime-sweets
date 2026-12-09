@@ -73,13 +73,18 @@ if (sweep && !reduceMotion) {
   const start = () => {
     if (played) return;
     played = true;
-    cells.forEach((cell) => cell.classList.remove("lit", "on"));
+    cells.forEach((cell) => {
+      cell.classList.add("lit");
+      cell.classList.remove("on");
+    });
     cells.forEach((cell, index) => {
       window.setTimeout(() => {
-        cell.classList.add("lit");
         cells.forEach((other) => other.classList.remove("on"));
         cell.classList.add("on");
-      }, index * 50);
+        if (index === cells.length - 1) {
+          window.setTimeout(() => cell.classList.remove("on"), 400);
+        }
+      }, index * 45);
     });
   };
   if ("IntersectionObserver" in window) {

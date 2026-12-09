@@ -64,14 +64,20 @@
     </div>
   </header>
   <main id="content">
-    <section class="hero hero-white hero-canopy">
-      <img class="hero-backdrop" src="./images/photos/wss-canopy-day-4x3-2400w.webp" alt="" fetchpriority="high">
+    <section class="hero hero-split hero-interior">
+      <picture class="hero-backdrop-pic">
+        <source type="image/webp" srcset="./images/photos/wss-canopy-day-4x3-1200w.webp 1200w, ./images/photos/wss-canopy-day-4x3-1600w.webp 1600w, ./images/photos/wss-canopy-day-4x3-2400w.webp 2400w" sizes="100vw">
+        <img class="hero-backdrop" src="./images/photos/wss-canopy-day-4x3-1600w.jpg" srcset="./images/photos/wss-canopy-day-4x3-1200w.jpg 1200w, ./images/photos/wss-canopy-day-4x3-1600w.jpg 1600w, ./images/photos/wss-canopy-day-4x3-2400w.jpg 2400w" sizes="100vw" alt="" fetchpriority="high" width="1600" height="1200">
+      </picture>
       <div class="hero-copy">
         <h1>A family, a marquee and a lot of lollies.</h1>
         <p class="lead">Wright's Pick 'n' Mix XXL is a family-owned travelling lolly stall, built on a lifetime of Showground experience.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#content">Read our story</a>
+          <a class="btn btn-secondary" href="./lollies.html">See the lollies</a>
+        </div>
       </div>
     </section>
-    <div class="wrap" data-fill="where-next-compact"></div>
     <section class="band band-night">
       <div class="wrap split">
         <figure class="tight-night">
@@ -99,30 +105,16 @@
         <p>Follow us for the news as it lands, because it'll be on our socials before it's anywhere else.</p>
       </div>
     </section>
-    <section class="band band-white">
-      <div class="wrap">
+    <section class="band band-white band-posters">
+      <div class="wrap centre">
         <h2>How we bill ourselves</h2>
         <p>Our own posters, loud on purpose.</p>
-        <div class="poster-grid">
-          <figure class="poster-card">
-            <div class="poster-frame">
-              <picture>
-                <source type="image/webp" srcset="./images/photos/wss-poster-nightclub-1040.webp">
-                <img src="./images/photos/wss-poster-nightclub-1040.jpg" width="1040" height="1040" alt="Wright's Pick 'n' Mix XXL poster with a disco ball, crowd silhouettes, lollipops and jars of lollies." loading="lazy" decoding="async">
-              </picture>
-            </div>
-            <figcaption>"A Nightclub Meets Lollies Experience!"</figcaption>
-          </figure>
-          <figure class="poster-card">
-            <div class="poster-frame">
-              <picture>
-                <source type="image/webp" srcset="./images/photos/wss-poster-sensation-1040.webp">
-                <img src="./images/photos/wss-poster-sensation-1040.jpg" width="1040" height="1040" alt="Wright's Pick 'n' Mix XXL poster with the line &quot;The Sweetest Sensation Crossing the Nation!&quot;" loading="lazy" decoding="async">
-              </picture>
-            </div>
-            <figcaption>"The Sweetest Sensation Crossing the Nation!"</figcaption>
-          </figure>
-        </div>
+        <figure class="poster-feature">
+          <picture>
+            <source type="image/webp" srcset="./images/photos/wss-poster-nightclub-1040.webp">
+            <img src="./images/photos/wss-poster-nightclub-1040.jpg" width="1040" height="1040" alt="Wright's Pick 'n' Mix XXL poster with a disco ball, crowd silhouettes, lollipops and jars of lollies." loading="lazy" decoding="async">
+          </picture>
+        </figure>
       </div>
     </section>
     <section class="band band-night vip-compact">
