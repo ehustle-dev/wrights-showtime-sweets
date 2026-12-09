@@ -1433,3 +1433,38 @@ body.page-light { background: var(--night); color: var(--white); }
   .visit-path li.is-revealed { animation: none; }
   .disco-sparkle { box-shadow: none; opacity: 0.45; }
 }
+
+/* Floating theme-song control */
+.theme-audio-toggle {
+  position: fixed;
+  z-index: 70;
+  right: clamp(0.85rem, 3vw, 1.5rem);
+  bottom: clamp(0.85rem, 3vw, 1.5rem);
+  min-height: 2.75rem;
+  padding: 0.65rem 1rem;
+  border: 2px solid var(--yellow, #ffe600);
+  border-radius: 999px;
+  background: #2f1760;
+  color: #fff;
+  font: 800 0.9rem/1.1 var(--font, system-ui, sans-serif);
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(16, 7, 31, 0.35);
+}
+.theme-audio-toggle:hover,
+.theme-audio-toggle:focus-visible {
+  background: #3b1d75;
+}
+.theme-audio-toggle[data-state="blocked"] {
+  background: var(--pink, #ff2d9b);
+  border-color: var(--pink, #ff2d9b);
+  color: #fff;
+  animation: theme-audio-pulse 1.6s ease-in-out infinite;
+}
+@keyframes theme-audio-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-audio-toggle[data-state="blocked"] { animation: none; }
+}

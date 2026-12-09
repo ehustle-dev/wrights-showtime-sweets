@@ -196,3 +196,92 @@ if (!reduceMotion && 'IntersectionObserver' in window) {
     steps.observe(step);
   });
 }
+
+/* Theme song: try autoplay on load; unlock on first gesture if the browser blocks it. */
+(function initThemeSong() {
+  const SRC = "./audio/theme-song.mp3";
+  const MUTE_KEY = "wss-theme-muted";
+  const audio = new Audio(SRC);
+  audio.loop = true;
+  audio.preload = "auto";
+  audio.setAttribute("playsinline", "");
+
+  const mutedPref = sessionStorage.getItem(MUTE_KEY) === "1";
+  audio.muted = mutedPref;
+  audio.volume = 0.55;
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "theme-audio-toggle";
+  btn.setAttribute("aria-pressed", mutedPref ? "true" : "false");
+
+  const setLabel = (state) => {
+    // waiting | playing | muted | blocked
+    if (state === "blocked") {
+      btn.textContent = "Tap for music";
+      btn.setAttribute("aria-label", "Play the theme song");
+      btn.dataset.state = "blocked";
+      return;
+    }
+    if (state === "muted" || audio.muted) {
+      btn.textContent = "Unmute";
+      btn.setAttribute("aria-label", "Unmute the theme song");
+      btn.setAttribute("aria-pressed", "true");
+      btn.dataset.state = "muted";
+      return;
+    }
+    btn.textContent = "Mute";
+    btn.setAttribute("aria-label", "Mute the theme song");
+    btn.setAttribute("aria-pressed", "false");
+    btn.dataset.state = "playing";
+  };
+
+  setLabel(mutedPref ? "muted" : "waiting");
+  document.body.appendChild(btn);
+
+  let unlocked = false;
+
+  const tryPlay = async () => {
+    try {
+      await audio.play();
+      unlocked = true;
+      setLabel(audio.muted ? "muted" : "playing");
+      return true;
+    } catch {
+      setLabel("blocked");
+      return false;
+    }
+  };
+
+  const unlockAndPlay = async () => {
+    if (audio.muted && sessionStorage.getItem(MUTE_KEY) !== "1") {
+      audio.muted = false;
+    }
+    await tryPlay();
+  };
+
+  btn.addEventListener("click", async () => {
+    if (!unlocked || audio.paused) {
+      audio.muted = false;
+      sessionStorage.setItem(MUTE_KEY, "0");
+      await tryPlay();
+      return;
+    }
+    audio.muted = !audio.muted;
+    sessionStorage.setItem(MUTE_KEY, audio.muted ? "1" : "0");
+    setLabel(audio.muted ? "muted" : "playing");
+  });
+
+  // First gesture unlocks autoplay when the browser blocked it.
+  const onGesture = async () => {
+    if (unlocked && !audio.paused) return;
+    if (sessionStorage.getItem(MUTE_KEY) === "1") return;
+    await unlockAndPlay();
+  };
+  ["pointerdown", "keydown", "touchstart"].forEach((eventName) => {
+    document.addEventListener(eventName, onGesture, { once: true, passive: true });
+  });
+
+  // Attempt real autoplay immediately.
+  tryPlay();
+})();
