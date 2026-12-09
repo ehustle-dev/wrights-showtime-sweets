@@ -64,29 +64,34 @@
     </div>
   </header>
   <main id="content">
-    <section class="hero hero-flat hero-find">
+    <section class="hero hero-split hero-interior">
+      <picture class="hero-backdrop-pic">
+        <source media="(max-width: 699px)" type="image/webp" srcset="./images/photos/wss-night-hero-mobile-4x5-960w.webp 960w, ./images/photos/wss-night-hero-mobile-4x5-1600w.webp 1600w" sizes="100vw">
+        <source type="image/webp" srcset="./images/photos/wss-night-hero-desktop-1600w.webp 1600w, ./images/photos/wss-night-hero-desktop-2400w.webp 2400w" sizes="100vw">
+        <img class="hero-backdrop" src="./images/photos/wss-night-hero-desktop-1600w.jpg" alt="" fetchpriority="high" width="1600" height="1380">
+      </picture>
       <div class="hero-copy">
         <h1>Where to find us</h1>
-        <p class="lead">Our pick 'n' mix moves from show to show, so dates shift, and Facebook always has the news first.</p>
-      </div>
-    </section>
-    <section class="where-next where-next-page" aria-labelledby="where-next-heading">
-      <div class="wrap">
-        <h2 id="where-next-heading">Where we are next.</h2>
-        <p>Dates change from show to show, and our Facebook page always has the news first.</p>
-        <div data-fill="where-next-shows">
-          <div class="where-next-actions">
-            <a class="btn btn-primary" href="https://www.facebook.com/WrightsPickNmixXXL" target="_blank" rel="noopener" aria-label="See dates on Facebook (opens in a new tab)">See dates on Facebook</a>
-          </div>
-          <p class="spot">Look for the pink and purple marquee with the yellow valance.</p>
+        <p class="lead">We move show to show up the east coast. Dates change often, and Facebook always has them first.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://www.facebook.com/WrightsPickNmixXXL" target="_blank" rel="noopener" aria-label="See dates on Facebook (opens in a new tab)">See dates on Facebook</a>
+          <a class="btn btn-secondary" href="./book.html">Book us for your show</a>
         </div>
       </div>
     </section>
-    <section class="band band-white">
-      <div class="wrap centre" data-fill="shows-recent">
-        <p class="circuit">"From Canberra to Cairns, regional country shows to Royal exhibitions." That's the circuit we work, season after season.</p>
+    <section class="band band-night find-spot">
+      <div class="wrap split">
+        <div>
+          <h2>Look for the marquee.</h2>
+          <p>Pink and purple roof, yellow valance, disco balls and a long run of lolly trays. If you can see that from the other end of the row, you're in the right place.</p>
+          <p class="spot">From Canberra to Cairns, regional country shows to Royal exhibitions.</p>
+        </div>
+        <figure class="find-spot-frame">
+          <img src="./images/photos/wss-lollies-hero-trays.jpg" width="1280" height="720" alt="The Wright's Pick 'n' Mix XXL trays of colourful lollies under the marquee lights." loading="lazy" decoding="async">
+        </figure>
       </div>
     </section>
+
     <section class="band band-night">
       <div class="wrap cta-block">
         <h2>Not on the list?</h2>
